@@ -219,18 +219,26 @@ h1, h2, h3 {
 
 .hero-poster {
   position: absolute;
-  right: -8%;
-  bottom: -10%;
-  width: 60%;
-  max-width: 760px;
-  opacity: .35;
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(280px, 38vw, 460px);
+  max-height: calc(92vh - 140px);
   pointer-events: none;
   z-index: 1;
-  filter: drop-shadow(0 0 80px rgba(106, 217, 255, 0.25));
-  mask-image: linear-gradient(135deg, black 30%, transparent 95%);
-  -webkit-mask-image: linear-gradient(135deg, black 30%, transparent 95%);
+  opacity: .55;
+  filter: drop-shadow(0 0 60px rgba(106, 217, 255, 0.25));
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.hero-poster img { width: 100%; height: auto; }
+.hero-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
 
 /* -------- buttons -------------------------------------------------- */
 .btn {
@@ -662,7 +670,10 @@ h1, h2, h3 {
   .pillar-grid   { grid-template-columns: 1fr; }
   .project-body  { grid-template-columns: 1fr; gap: 24px; }
   .involve-steps { grid-template-columns: 1fr; }
-  .hero-poster   { width: 80%; right: -20%; opacity: .25; }
+  .hero-poster   { width: clamp(220px, 45vw, 320px); opacity: .3; }
+}
+@media (max-width: 720px) {
+  .hero-poster   { display: none; }
 }
 @media (max-width: 720px) {
   .nav-toggle  { display: block; }

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SecMAS: Security in Multi-Agent System Communication</title>
+  <meta name="description" content="SecMAS turns opaque multi-agent communication into policy-enforced, auditable workflows. A DTU Compute and ColleaiQ research initiative on the A2A Protocol." />
+
+  <!-- Open Graph / link previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SecMAS: Security in Multi-Agent System Communication" />
+  <meta property="og:description" content="An orchestrator-level communication gateway that hardens Google's A2A Protocol with policy-as-code, scoped delegation and provenance. DTU Compute and ColleaiQ." />
+  <meta property="og:image" content="assets/poster.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SecMAS: Security in Multi-Agent System Communication" />
+  <meta name="twitter:description" content="An orchestrator-level communication gateway that hardens Google's A2A Protocol with policy-as-code, scoped delegation and provenance." />
+  <meta name="twitter:image" content="assets/poster.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+</head>
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="network-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#home">
+      <img src="assets/logo.png" alt="" class="brand-logo" />
+      <span class="brand-name" data-content="nav.brand">SecMAS</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary"></nav>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <p class="eyebrow" data-content="hero.eyebrow"></p>
+        <h1 class="hero-title">
+          <span data-content="hero.titleStart"></span>
+          <br/>
+          <span data-content="hero.titleMid"></span>
+          <em data-content="hero.titleAccent"></em>
+          <span data-content="hero.titleEnd"></span>
+        </h1>
+        <p class="hero-tagline" data-content="hero.tagline"></p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" data-content-href="hero.primaryCta"   data-content-label="hero.primaryCta"></a>
+          <a class="btn btn-ghost"   data-content-href="hero.secondaryCta" data-content-label="hero.secondaryCta"></a>
+        </div>
+      </div>
+      <div class="hero-poster" aria-hidden="true">
+        <img src="assets/poster.png" alt="" />
+      </div>
+    </section>
+
+    <!-- ===== PILLARS ===== -->
+    <section class="pillars">
+      <div class="container">
+        <div class="pillar-grid" id="pillars"></div>
+      </div>
+    </section>
+
+    <!-- ===== SECMAS FEATURED ===== -->
+    <section class="featured" id="secmas">
+      <div class="container">
+        <p class="section-eyebrow" data-content="secmas.label"></p>
+        <h2 class="section-title" data-content="secmas.title"></h2>
+        <div class="featured-meta">
+          <span class="meta-pill" data-content="secmas.period"></span>
+          <span class="meta-pill meta-pill-faint" data-content="secmas.partners"></span>
+        </div>
+
+        <div class="featured-grid">
+          <div class="featured-text">
+            <p class="lead" data-content="secmas.intro"></p>
+            <div id="secmas-body"></div>
+          </div>
+          <aside class="featured-side">
+            <h3>Deliverables</h3>
+            <ul id="secmas-deliverables" class="check-list"></ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PARTNERS (clickable logo strip) ===== -->
+    <section class="partners" id="partners">
+      <div class="container">
+        <p class="section-eyebrow" data-content="partners.eyebrow"></p>
+        <h2 class="section-title" data-content="partners.title"></h2>
+        <div class="partner-grid" id="partner-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS (master thesis topics) ===== -->
+    <section class="projects" id="projects">
+      <div class="container">
+        <p class="section-eyebrow" data-content="projects.eyebrow"></p>
+        <h2 class="section-title" data-content="projects.title"></h2>
+        <p class="lead" data-content="projects.intro"></p>
+        <p class="projects-note" data-content="projects.note"></p>
+
+        <div id="projects-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== TEAM ===== -->
+    <section class="team" id="team">
+      <div class="container">
+        <h2 class="section-title" data-content="team.title"></h2>
+        <div id="team-groups"></div>
+      </div>
+    </section>
+
+    <!-- ===== INVOLVE ===== -->
+    <section class="involve">
+      <div class="container narrow">
+        <h2 class="section-title" data-content="involve.title"></h2>
+        <ol class="involve-steps" id="involve-steps"></ol>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+      <div class="container narrow">
+        <h2 class="section-title" data-content="contact.title"></h2>
+        <p class="contact-line">
+          <a id="contact-email"></a>
+          &nbsp;·&nbsp;
+          <a id="contact-site"  target="_blank" rel="noopener"></a>
+          &nbsp;·&nbsp;
+          <span id="contact-phone"></span>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-foot">
+    <div class="container foot-inner">
+      <p data-content="footer.line"></p>
+      <p class="foot-funders" id="foot-funders"></p>
+    </div>
+  </footer>
+
+  <script src="data/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

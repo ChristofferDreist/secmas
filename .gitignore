@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs / temp
+*.log
+npm-debug.log*
+.cache/
+.tmp/
+
+# Local servers
+.port
+
+# Internal source documents — keep local, do not publish on Pages
+AgentSOC_Ansoegningsskema_CenSec.docx
+SecMAS.pdf
+*.docx
+
